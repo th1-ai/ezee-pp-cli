@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "ezee-pp-mcp",
+  "display_name": "Ezee Yanolja Cloud",
+  "version": "0.0.0",
+  "description": "eZee Technosys / Yanolja Cloud Solution PMS Connectivity API — minimal hand-authored OpenAPI spec covering the most",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/ezee-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/ezee-pp-mcp",
+      "args": [],
+      "env": {
+        "EZEE_AUTH_CODE": "${user_config.ezee_auth_code}",
+        "EZEE_HOTEL_CODE": "${user_config.ezee_hotel_code}"
+      }
+    }
+  },
+  "user_config": {
+    "ezee_auth_code": {
+      "type": "string",
+      "title": "EZEE_AUTH_CODE",
+      "description": "Sets EZEE_AUTH_CODE for the Ezee Yanolja Cloud MCP server. Get a credential from https://api.ezeetechnosys.com/.",
+      "sensitive": true,
+      "required": true
+    },
+    "ezee_hotel_code": {
+      "type": "string",
+      "title": "EZEE_HOTEL_CODE",
+      "description": "Sets EZEE_HOTEL_CODE for the Ezee Yanolja Cloud MCP server. Get a credential from https://api.ezeetechnosys.com/.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

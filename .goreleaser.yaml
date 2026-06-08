@@ -1,0 +1,51 @@
+version: 2
+project_name: ezee-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: ezee-pp-cli
+    main: ./cmd/ezee-pp-cli
+    binary: ezee-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X ezee-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: ezee-pp-mcp
+    main: ./cmd/ezee-pp-mcp
+    binary: ezee-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: ezee-pp-cli
+    repository:
+      owner: piersthackray
+      name: homebrew-tap
+    homepage: "https://github.com/piersthackray/ezee-pp-cli"
+    description: "eZee Technosys / Yanolja Cloud Solution PMS Connectivity API — minimal hand-authored OpenAPI spec covering the most"
+    install: |
+      bin.install "ezee-pp-cli"
+      bin.install "ezee-pp-mcp"

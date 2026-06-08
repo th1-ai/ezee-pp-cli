@@ -1,0 +1,214 @@
+{
+  "api_name": "ezee",
+  "base_url": "https://live.ipms247.com",
+  "description": "eZee Technosys / Yanolja Cloud Solution PMS Connectivity API — minimal hand-authored OpenAPI spec covering the most",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "api_key",
+    "header": "X-Auth-Code",
+    "in": "header",
+    "env_vars": [
+      "EZEE_HOTEL_CODE",
+      "EZEE_AUTH_CODE"
+    ],
+    "env_var_specs": [
+      {
+        "name": "EZEE_HOTEL_CODE",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      },
+      {
+        "name": "EZEE_AUTH_CODE",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ],
+    "key_url": "https://api.ezeetechnosys.com/"
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "booking_engine-listing",
+      "description": "eZee Reservation booking-engine listing endpoint. Optional: AuthCode, CheckIn, CheckOut (plus 2 more). Returns the new BookingEngineListingResponse.",
+      "method": "POST",
+      "path": "/booking/reservation_api/listing.php",
+      "params": [
+        {
+          "name": "AuthCode",
+          "type": "string",
+          "location": "body",
+          "description": "Auth code"
+        },
+        {
+          "name": "CheckIn",
+          "type": "string",
+          "location": "body",
+          "description": "Check in"
+        },
+        {
+          "name": "CheckOut",
+          "type": "string",
+          "location": "body",
+          "description": "Check out"
+        },
+        {
+          "name": "HotelCode",
+          "type": "int",
+          "location": "body",
+          "description": "Hotel code"
+        },
+        {
+          "name": "RequestType",
+          "type": "string",
+          "location": "body",
+          "description": "Request type"
+        }
+      ]
+    },
+    {
+      "name": "index-php_kiosk-connectivity",
+      "description": "eZee Kiosk connectivity endpoint. Optional: AuthCode, HotelCode, RequestType. Returns the new IndexPhpKioskConnectivityResponse.",
+      "method": "POST",
+      "path": "/index.php/page/service.kioskconnectivity",
+      "params": [
+        {
+          "name": "AuthCode",
+          "type": "string",
+          "location": "body",
+          "description": "Auth code"
+        },
+        {
+          "name": "HotelCode",
+          "type": "int",
+          "location": "body",
+          "description": "Hotel code"
+        },
+        {
+          "name": "RequestType",
+          "type": "string",
+          "location": "body",
+          "description": "Request type"
+        }
+      ]
+    },
+    {
+      "name": "index-php_pos-to-pms",
+      "description": "POS-to-PMS posting endpoint. Optional: AuthCode, Charges, HotelCode (plus 1 more). Returns the new IndexPhpPosToPmsResponse.",
+      "method": "POST",
+      "path": "/index.php/page/service.pos2pms",
+      "params": [
+        {
+          "name": "AuthCode",
+          "type": "string",
+          "location": "body",
+          "description": "Auth code"
+        },
+        {
+          "name": "Charges",
+          "type": "array",
+          "location": "body",
+          "description": "Charges"
+        },
+        {
+          "name": "HotelCode",
+          "type": "int",
+          "location": "body",
+          "description": "Hotel code"
+        },
+        {
+          "name": "RequestType",
+          "type": "string",
+          "location": "body",
+          "description": "Request type"
+        }
+      ]
+    },
+    {
+      "name": "pmsinterface_pms-data-fetch",
+      "description": "Read-side counterpart to pms_connectivity.php. Used for bookings, inventory, rates, and hotel info retrieval. Body uses `RequestType` + `HotelCode` + `AuthCode` + filters. Optional: AuthCode, BookingID, FromDate (plus 3 more). Returns the new PmsinterfacePmsDataFetchResponse.",
+      "method": "POST",
+      "path": "/pmsinterface/getdataAPI.php",
+      "params": [
+        {
+          "name": "AuthCode",
+          "type": "string",
+          "location": "body",
+          "description": "Auth code"
+        },
+        {
+          "name": "BookingID",
+          "type": "string",
+          "location": "body",
+          "description": "Booking id"
+        },
+        {
+          "name": "FromDate",
+          "type": "string",
+          "location": "body",
+          "description": "From date"
+        },
+        {
+          "name": "HotelCode",
+          "type": "int",
+          "location": "body",
+          "description": "Hotel code"
+        },
+        {
+          "name": "RequestType",
+          "type": "string",
+          "location": "body",
+          "description": "Request type"
+        },
+        {
+          "name": "ToDate",
+          "type": "string",
+          "location": "body",
+          "description": "To date"
+        }
+      ]
+    },
+    {
+      "name": "pmsinterface_pms-request",
+      "description": "eZee's PMS Connectivity uses a single POST endpoint with a `RequestType` body field that dispatches to all PMS operations (Hotel Configuration, Bookings, Rate/Inventory updates). Refer to the eZee Connectivity Portal documentation for the per-RequestType body shape. This generic command is the catch-all. Optional: AuthCode, FromDate, HotelCode (plus 2 more). Returns the new PmsinterfacePmsRequestResponse.",
+      "method": "POST",
+      "path": "/pmsinterface/pms_connectivity.php",
+      "params": [
+        {
+          "name": "AuthCode",
+          "type": "string",
+          "location": "body",
+          "description": "Auth code"
+        },
+        {
+          "name": "FromDate",
+          "type": "string",
+          "location": "body",
+          "description": "From date"
+        },
+        {
+          "name": "HotelCode",
+          "type": "int",
+          "location": "body",
+          "description": "Hotel code"
+        },
+        {
+          "name": "RequestType",
+          "type": "string",
+          "location": "body",
+          "description": "e.g. HotelInfo, FetchBooking, FetchRoomType, UpdateRateInventory"
+        },
+        {
+          "name": "ToDate",
+          "type": "string",
+          "location": "body",
+          "description": "To date"
+        }
+      ]
+    }
+  ]
+}
